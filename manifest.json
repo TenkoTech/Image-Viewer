@@ -1,0 +1,110 @@
+{
+  "id": "tenko.viewer.image",
+  "name": "Image Viewer",
+  "version": "0.4.3",
+  "description": "Zoom, pan and inspect PNG, JPEG, WebP, GIF and BMP images.",
+  "runtime": "wasm",
+  "component": "plugin.component.wasm",
+  "minApiVersion": "1.0.0",
+  "capabilities": {
+    "publicServices": [
+      "folders.read"
+    ],
+    "requireAll": true,
+    "purpose": "Browse and read files in the folder you choose. Refresh the preview when the file changes.",
+    "folders": [
+      {
+        "id": "source",
+        "label": "Source folder",
+        "access": "read-only"
+      }
+    ]
+  },
+  "contributes": {
+    "widgets": [
+      {
+        "id": "viewer",
+        "label": "Image Viewer",
+        "icon": "image",
+        "menus": [
+          "canvas",
+          "panel"
+        ],
+        "size": {
+          "width": 720,
+          "height": 480
+        }
+      }
+    ],
+    "documentViewer": {
+      "widget": "viewer",
+      "format": "image",
+      "maxBytes": 16777216
+    },
+    "settings": {
+      "fields": [
+        {
+          "id": "preview-height",
+          "type": "select",
+          "label": "Default preview height",
+          "description": "Applies to new previews. An open or restored view keeps its own choices.",
+          "default": "medium",
+          "options": [
+            {
+              "value": "compact",
+              "label": "Compact (256 px)"
+            },
+            {
+              "value": "medium",
+              "label": "Medium (440 px)"
+            },
+            {
+              "value": "large",
+              "label": "Large (680 px)"
+            },
+            {
+              "value": "tall",
+              "label": "Tall (960 px)"
+            }
+          ]
+        }
+      ]
+    },
+    "fileHandlers": [
+      {
+        "id": "view-0",
+        "label": "Image Viewer",
+        "icon": "image",
+        "widget": "viewer",
+        "match": {
+          "extensions": [
+            ".png",
+            ".jpg",
+            ".jpeg",
+            ".webp",
+            ".gif",
+            ".bmp"
+          ]
+        }
+      }
+    ],
+    "orchestration": {
+      "intent": "image-viewer",
+      "description": "Open an existing image and inspect its pixels, dimensions, zoom or pan position.",
+      "keywords": [
+        "image viewer",
+        "preview image",
+        "zoom image",
+        "view png",
+        "view jpeg",
+        "view webp",
+        "open photo"
+      ],
+      "domains": [
+        "documents",
+        "vault",
+        "navigation"
+      ]
+    }
+  }
+}

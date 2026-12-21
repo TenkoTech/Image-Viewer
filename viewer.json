@@ -1,0 +1,43 @@
+{
+  "settings": {
+    "fields": [
+      {
+        "id": "preview-height",
+        "type": "select",
+        "label": "Default preview height",
+        "description": "Applies to new previews. An open or restored view keeps its own choices.",
+        "default": "medium",
+        "options": [
+          {
+            "value": "compact",
+            "label": "Compact (256 px)"
+          },
+          {
+            "value": "medium",
+            "label": "Medium (440 px)"
+          },
+          {
+            "value": "large",
+            "label": "Large (680 px)"
+          },
+          {
+            "value": "tall",
+            "label": "Tall (960 px)"
+          }
+        ]
+      }
+    ]
+  },
+  "label": "Image",
+  "icon": "image",
+  "extensions": [
+    "png",
+    "jpg",
+    "jpeg",
+    "webp",
+    "gif",
+    "bmp"
+  ],
+  "description": "Zoom, pan and inspect PNG, JPEG, WebP, GIF and BMP images.",
+  "guide": "Use the wheel to zoom and drag with the middle mouse button to pan. Choose **100%** for actual size, **Fit** to frame the image, or **Full screen** for a larger workspace. The native image control reads the file."
+}

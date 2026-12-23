@@ -1,4 +1,6 @@
 {
+  "activation": {"fileExtensions": [".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp"]},
+  "services": {"required": ["settings", "document"], "optional": ["history"]},
   "settings": {
     "fields": [
       {

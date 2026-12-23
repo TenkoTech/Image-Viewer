@@ -1,11 +1,30 @@
 {
   "id": "tenko.viewer.image",
   "name": "Image Viewer",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "description": "Zoom, pan and inspect PNG, JPEG, WebP, GIF and BMP images.",
   "runtime": "wasm",
   "component": "plugin.component.wasm",
   "minApiVersion": "1.0.0",
+  "activation": {
+    "fileExtensions": [
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".webp",
+      ".gif",
+      ".bmp"
+    ]
+  },
+  "services": {
+    "required": [
+      "settings",
+      "document"
+    ],
+    "optional": [
+      "history"
+    ]
+  },
   "capabilities": {
     "publicServices": [
       "folders.read"
